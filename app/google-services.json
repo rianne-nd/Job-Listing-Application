@@ -7,12 +7,17 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:625559105747:android:9a6a7868bcd95aa73ae426",
+        "mobilesdk_app_id": "1:625559105747:android:4c3a75ffd6701a023ae426",
         "android_client_info": {
-          "package_name": "com.example.joblistingapplication"
+          "package_name": "com.example.ciar_handson"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyChMFYdudSPk9D7hJPyNHyWZgUg7wPyzYQ"
@@ -20,7 +25,49 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:625559105747:android:9a6a7868bcd95aa73ae426",
+        "android_client_info": {
+          "package_name": "com.example.joblistingapplication"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "625559105747-h1fetpfomtkgmaj75laqjju4lkq3m89v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.joblistingapplication",
+            "certificate_hash": "e954aa6f7ee33477135e396efddfb6db1943bc66"
+          }
+        },
+        {
+          "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChMFYdudSPk9D7hJPyNHyWZgUg7wPyzYQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -31,7 +78,12 @@
           "package_name": "com.example.puno_handson"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyChMFYdudSPk9D7hJPyNHyWZgUg7wPyzYQ"
@@ -39,7 +91,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -50,7 +107,12 @@
           "package_name": "com.example.santosr_handson"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyChMFYdudSPk9D7hJPyNHyWZgUg7wPyzYQ"
@@ -58,7 +120,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "625559105747-bipc7i6tiem86ppt69p4lkj6qgigvmgf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

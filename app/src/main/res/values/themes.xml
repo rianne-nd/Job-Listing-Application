@@ -6,4 +6,7 @@
     </style>
 
     <style name="Theme.JobListingApplication" parent="Base.Theme.JobListingApplication" />
+    <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">#BBDEFB</item>
+    </style>
 </resources>

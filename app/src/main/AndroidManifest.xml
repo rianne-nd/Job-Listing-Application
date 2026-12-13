@@ -22,13 +22,16 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".RegisterActivity"
+            android:name=".CreateAccountActivity"
             android:exported="false" />
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".JobsActivity"
+            android:name=".ResetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".JobsFeedActivity"
             android:exported="false" />
         <activity
             android:name=".JobDetailsActivity"
