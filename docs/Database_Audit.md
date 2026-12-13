@@ -63,4 +63,16 @@
 - **What breaks in the app if unfixed?** My Applications and Job Details would show blanks/lookup failures for every seeded application; the Job Fit Indicator cannot work without skills.
 - **Recommended repair order:** 1) fix tbl_job_listings (dedupe + enrich) → 2) fix tbl_users (skills, resume_url, demo users) → 3) repoint tbl_applications to real ids → 4) re-run `node export_firestore.js` and confirm 0 orphans.
 
+
+---
+
+# Repair log — executed 2026-11-22
+
+- Pre-repair backup: `firebase-tools/firestore_dump_backup_20261122.json` (full original data, restorable)
+- tbl_job_listings: 30 → **12 distinct jobs** (12 unique descriptions, 4-item requirement arrays, job_id = doc id)
+- tbl_users: 1 → **4 demo users** (user_1–user_4, doc id = user_id, each with a skills array and a realistic resume link)
+- tbl_applications: all 30 repointed to real user/job ids (unique user–job pairs); statuses and dates untouched
+- Post-repair verification (fresh export): **0 orphans by job AND user**, 0 duplicate pairs, statuses Pending 7 / Under Review 8 / Accepted 8 / Rejected 7
+- The one-shot script is kept at `firebase-tools/repair_database.js` for reference; do NOT run it again (it would reset the data).
+
 *End of audit. Regenerate with `cd firebase-tools && node export_firestore.js` then compare with this file.*

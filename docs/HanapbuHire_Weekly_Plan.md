@@ -55,6 +55,13 @@ Where the page list comes from: the exam brief (app type = job postings + resume
 - **Job cards:** drop the employment-type chips and "Posted X days ago" — no such fields in the collection. Card = job_title, company_name, location, salary.
 
 Bottom navigation on pages 3, 5, 6: tabs **Jobs / Applications / Profile**, switched with intents (class way — no fragments). The wireframes already show this bar — keep it.
+### Plain-language explanations (added after the group asked, Nov 22)
+
+- **Bottom navigation 'shell':** the little tab bar with 3 icons at the bottom of a screen (like Instagram). 'Shell' just means the shared bar + the switching logic reused by the 3 main pages (Jobs, My Applications, Profile). It is NOT a project template and nothing new to install: `BottomNavigationView` is one more view widget (like the Buttons and EditTexts from the View Groups lesson), plus one small menu XML listing the 3 tabs, plus the same intent switching the class already used (SignUp → Profile). No fragments — the class way.
+- **Search:** no template, no new library. An EditText + Button (both taught). Keep the job documents in a local `var` filled by the snapshot listener; on Search click, loop that list with a simple contains() check (Kotlin lesson) and re-run the same card-inflation loop for matches. Clearing the box + Search again shows everything.
+- **Loading / empty / error states:** plain if-checks with views we already know. Loading = a ProgressBar (standard widget) or a 'Loading...' TextView shown until the first data arrives. Empty = if the document list is empty, show a 'No jobs found' TextView. Error = the snapshot listener already receives an `exception` parameter (see Display.kt in EJP_HandsOn) — add `if (exception != null)` and show a Toast. Nothing new: if-else + setVisibility.
+- **Signed APK:** the final deliverable the brief asks for ('APK File: Compiled application package'). In Android Studio: Build → Generate Signed App Bundle/APK. 'Signed' means stamped with a keystore — a small password-protected file you create once that proves the app is yours. Week 6, ~15 minutes.
+- **MainActivity session redirect:** MainActivity (the launcher) currently shows 'Hello World!' and does nothing. The plan: turn it into a page with no visible UI that only decides where to go when the app opens — someone logged in? open JobsActivity. Nobody logged in? open LoginActivity — then finish() so Back does not return to it. Needs Firebase Auth, so it gets wired when the Auth lesson lands.
 
 ---
 
@@ -106,6 +113,8 @@ Lessons done: Kotlin variables/logic, Android Lifecycle, Android View Groups (la
 # 6. Week 2 (Nov 16–22) — Foundation + all display pages
 
 > Weekend push: whatever is not started gets done Sat–Sun; nothing slips past Sunday.
+>
+> **Progress (Nov 22):** database REPAIRED — 12 varied jobs, 4 users with skills, 30 applications repointed, 0 orphans (backup: `firebase-tools/firestore_dump_backup_20261122.json`, details in `docs/Database_Audit.md`). All 7 blank pages created in class style and pushed to GitHub (commits 0debcc8, d416eb1). Remaining this week: conventions meeting, apply the wireframe trims, wire the pages. Week 2 progress report drafted (MD + DOCX) in the Finals Exam folder and repo docs/.
 
 | # | View Page | Task — in plain words | Owner | Done when |
 | :--- | :--- | :--- | :--- | :--- |
