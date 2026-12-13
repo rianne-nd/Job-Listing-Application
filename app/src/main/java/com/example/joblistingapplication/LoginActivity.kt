@@ -6,6 +6,7 @@ import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -41,7 +42,7 @@ class LoginActivity : AppCompatActivity() {
         val btnGoogle = findViewById<Button>(R.id.btnGoogle)
         val tvForgot = findViewById<TextView>(R.id.tvForgotPassword)
         val tvGoToSignUp = findViewById<TextView>(R.id.tvGoToSignUp)
-        val btnToggle = findViewById<android.widget.ImageButton>(R.id.btnLoginTogglePassword)
+        val btnToggle = findViewById<ImageButton>(R.id.btnLoginTogglePassword)
 
         //show or hide the password (eye icon)
         var passwordVisible = false

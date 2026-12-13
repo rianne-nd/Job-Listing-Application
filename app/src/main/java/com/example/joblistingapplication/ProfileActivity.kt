@@ -29,10 +29,6 @@ class ProfileActivity : AppCompatActivity() {
             insets
         }
 
-        val tvFullName = findViewById<TextView>(R.id.tvProfileFullName)
-        val tvEmail = findViewById<TextView>(R.id.tvProfileEmail)
-        val tvBio = findViewById<TextView>(R.id.tvProfileBio)
-        val chipGroupSkills = findViewById<ChipGroup>(R.id.chipGroupProfileSkills)
         val btnEdit = findViewById<Button>(R.id.btnGoToEditProfile)
         val btnLogout = findViewById<Button>(R.id.btnProfileLogOut)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
@@ -42,7 +38,6 @@ class ProfileActivity : AppCompatActivity() {
 
         //start authentication
         val auth = FirebaseAuth.getInstance()
-        val conn = FirebaseFirestore.getInstance()
 
         //get the logged in user
         val user = auth.currentUser
@@ -88,7 +83,31 @@ class ProfileActivity : AppCompatActivity() {
             true
         }
 
-        //load my profile (get)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        //load my profile (get) - runs every time the screen shows, so edits reflect immediately
+        val tvFullName = findViewById<TextView>(R.id.tvProfileFullName)
+        val tvEmail = findViewById<TextView>(R.id.tvProfileEmail)
+        val tvBio = findViewById<TextView>(R.id.tvProfileBio)
+        val chipGroupSkills = findViewById<ChipGroup>(R.id.chipGroupProfileSkills)
+        val auth = FirebaseAuth.getInstance()
+        val conn = FirebaseFirestore.getInstance()
+        //build a black skill chip (matches the design)
+        fun blackChip(text: String): Chip {
+            val chip = Chip(this)
+            chip.text = text
+            chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#111827"))
+            chip.setTextColor(Color.WHITE)
+            chip.textSize = 12f
+            chip.chipStrokeWidth = 0f
+            chip.shapeAppearanceModel = chip.shapeAppearanceModel.toBuilder().setAllCornerSizes(100f).build()
+            return chip
+        }
+
+        val user = auth.currentUser ?: return
+
         conn.collection("tbl_users").document(user.uid).get()
             .addOnSuccessListener { document ->
                 if (document != null && document.exists()) {
@@ -108,14 +127,7 @@ class ProfileActivity : AppCompatActivity() {
                         if (skill.toString().isBlank()) {
                             continue
                         }
-                        val chip = Chip(this)
-                        chip.text = skill.toString()
-                        chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#111827"))
-                        chip.setTextColor(Color.WHITE)
-                        chip.textSize = 12f
-                        chip.chipStrokeWidth = 0f
-                        chip.shapeAppearanceModel = chip.shapeAppearanceModel.toBuilder().setAllCornerSizes(100f).build()
-                        chipGroupSkills.addView(chip)
+                        chipGroupSkills.addView(blackChip(skill.toString()))
                     }
                 }
             }.addOnFailureListener {

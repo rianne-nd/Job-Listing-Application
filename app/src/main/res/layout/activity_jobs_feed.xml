@@ -204,6 +204,17 @@
                 android:paddingBottom="8dp" />
         </ScrollView>
 
+        <TextView
+            android:id="@+id/tvEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="No jobs found"
+            android:textColor="#666666"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
     </LinearLayout>
 
     <!-- Bottom Navigation Bar -->

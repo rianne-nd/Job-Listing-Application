@@ -1,11 +1,10 @@
 package com.example.joblistingapplication
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.format.DateFormat
-import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -30,6 +29,7 @@ class MyApplicationsActivity : AppCompatActivity() {
 
         val llApplications = findViewById<LinearLayout>(R.id.llApplicationsList)
         val tvTotalCount = findViewById<TextView>(R.id.tvTotalApplicationsCount)
+        val tvEmptyState = findViewById<TextView>(R.id.tvEmptyState)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
 
         //bottom navigation - select this screen's tab
@@ -83,7 +83,7 @@ class MyApplicationsActivity : AppCompatActivity() {
                     var count = 0
 
                     for (document in documents) {
-                        //only MY applications
+                        //safety check - the query already returns only my applications
                         if (document.getString("user_id") == user.uid) {
                             count = count + 1
 
@@ -130,15 +130,8 @@ class MyApplicationsActivity : AppCompatActivity() {
                     //count
                     tvTotalCount.text = count.toString()
 
-                    if (count == 0) {
-                        //empty state
-                        val tvEmpty = TextView(this)
-                        tvEmpty.text = "You have not applied to any jobs yet"
-                        tvEmpty.setPadding(16, 32, 16, 32)
-                        tvEmpty.setTextColor(Color.parseColor("#666666"))
-                        tvEmpty.gravity = Gravity.CENTER
-                        llApplications.addView(tvEmpty)
-                    }
+                    //empty state
+                    tvEmptyState.visibility = if (count == 0) View.VISIBLE else View.GONE
                 }
             }
     }

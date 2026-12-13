@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -43,7 +44,7 @@ class JobDetailsActivity : AppCompatActivity() {
         val cardAppliedBanner = findViewById<View>(R.id.cardAppliedBanner)
         val btnApply = findViewById<Button>(R.id.btnApplyNow)
         val btnAlready = findViewById<Button>(R.id.btnAlreadyApplied)
-        val btnBack = findViewById<android.widget.ImageButton>(R.id.btnDetailsBack)
+        val btnBack = findViewById<ImageButton>(R.id.btnDetailsBack)
 
         //job id from the jobs feed
         val jobId = intent.getStringExtra("job_id") ?: ""
@@ -70,6 +71,18 @@ class JobDetailsActivity : AppCompatActivity() {
         btnApply.visibility = View.VISIBLE
         btnAlready.visibility = View.GONE
         cardAppliedBanner.visibility = View.GONE
+
+        //build a black skill chip (matches the design)
+        fun blackChip(text: String): Chip {
+            val chip = Chip(this)
+            chip.text = text
+            chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#111827"))
+            chip.setTextColor(Color.WHITE)
+            chip.textSize = 12f
+            chip.chipStrokeWidth = 0f
+            chip.shapeAppearanceModel = chip.shapeAppearanceModel.toBuilder().setAllCornerSizes(100f).build()
+            return chip
+        }
 
         //back to jobs feed
         btnBack.setOnClickListener { finish() }
@@ -107,21 +120,10 @@ class JobDetailsActivity : AppCompatActivity() {
                     //requirements (array field) - chips + bullets
                     val requirements = document.get("requirements") as? List<*> ?: emptyList<Any>()
                     chipGroupSkills.removeAllViews()
-                    val bullets = StringBuilder()
                     for (req in requirements) {
-                        //chips (black style to match the design)
-                        val chip = Chip(this)
-                        chip.text = req.toString()
-                        chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#111827"))
-                        chip.setTextColor(Color.WHITE)
-                        chip.textSize = 12f
-                        chip.chipStrokeWidth = 0f
-                        chip.shapeAppearanceModel = chip.shapeAppearanceModel.toBuilder().setAllCornerSizes(100f).build()
-                        chipGroupSkills.addView(chip)
-                        //bullets
-                        bullets.append("- ").append(req.toString()).append("\n")
+                        chipGroupSkills.addView(blackChip(req.toString()))
                     }
-                    tvRequirements.text = bullets.toString().trim()
+                    tvRequirements.text = requirements.joinToString("\n") { "- " + it.toString() }
                 }
             }.addOnFailureListener {
                 Toast.makeText(this, "Failed to load job: " + it.message, Toast.LENGTH_SHORT).show()
@@ -134,7 +136,7 @@ class JobDetailsActivity : AppCompatActivity() {
             .addOnSuccessListener { documents ->
                 var alreadyApplied = false
                 for (document in documents) {
-                    if (document.getString("user_id") == user.uid && document.getString("job_id") == jobId) {
+                    if (document.getString("job_id") == jobId) {
                         alreadyApplied = true
                     }
                 }
@@ -154,7 +156,7 @@ class JobDetailsActivity : AppCompatActivity() {
                 .addOnSuccessListener { documents ->
                     var duplicate = false
                     for (document in documents) {
-                        if (document.getString("user_id") == user.uid && document.getString("job_id") == jobId) {
+                        if (document.getString("job_id") == jobId) {
                             duplicate = true
                         }
                     }

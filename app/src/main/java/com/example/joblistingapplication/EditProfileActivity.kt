@@ -8,6 +8,7 @@ import android.text.TextWatcher
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -33,7 +34,7 @@ class EditProfileActivity : AppCompatActivity() {
         val etBio = findViewById<EditText>(R.id.etEditBio)
         val tvBioCounter = findViewById<TextView>(R.id.tvEditBioCounter)
         val btnSave = findViewById<Button>(R.id.btnSaveProfileChanges)
-        val btnBack = findViewById<android.widget.ImageButton>(R.id.btnEditProfileBack)
+        val btnBack = findViewById<ImageButton>(R.id.btnEditProfileBack)
 
         //start authentication
         val auth = FirebaseAuth.getInstance()
@@ -105,7 +106,7 @@ class EditProfileActivity : AppCompatActivity() {
             }
 
             if (name.isEmpty()) {
-                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show()
+                etFullName.error = "Please enter your name"
             } else {
                 //skills: comma separated -> list
                 val skills = skillsText.split(",").map { it.trim() }.filter { it.isNotEmpty() }

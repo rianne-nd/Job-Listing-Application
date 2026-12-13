@@ -1,15 +1,15 @@
 package com.example.joblistingapplication
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -36,7 +36,8 @@ class JobsFeedActivity : AppCompatActivity() {
         val llJobsFeed = findViewById<LinearLayout>(R.id.llJobsFeed)
         val etSearchJobs = findViewById<EditText>(R.id.etSearchJobs)
         val tvResultsCount = findViewById<TextView>(R.id.tvJobResultsCount)
-        val btnOpenFilters = findViewById<android.widget.ImageButton>(R.id.btnOpenFilters)
+        val tvEmptyState = findViewById<TextView>(R.id.tvEmptyState)
+        val btnOpenFilters = findViewById<ImageButton>(R.id.btnOpenFilters)
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
 
         //bottom navigation - select this screen's tab
@@ -72,7 +73,8 @@ class JobsFeedActivity : AppCompatActivity() {
                 val okSearch = title.contains(search) || company.contains(search)
                 val okType = selectedTypes.isEmpty() || selectedTypes.contains(document.getString("job_type"))
                 val bounds = payBounds(document.getString("salary"))
-                val okPay = filterMinPay <= 0 || bounds.second >= filterMinPay
+                //the job's STARTING pay must be at least the minimum entered
+                val okPay = filterMinPay <= 0 || bounds.first >= filterMinPay
                 val okLocation = filterLocation.isEmpty() || location.contains(filterLocation.lowercase())
                 okSearch && okType && okPay && okLocation
             }
@@ -128,15 +130,8 @@ class JobsFeedActivity : AppCompatActivity() {
                 llJobsFeed.addView(template)
             }
 
-            if (jobs.isEmpty()) {
-                //empty state
-                val tvEmpty = TextView(this)
-                tvEmpty.text = "No jobs found"
-                tvEmpty.setPadding(16, 32, 16, 32)
-                tvEmpty.setTextColor(Color.parseColor("#666666"))
-                tvEmpty.gravity = Gravity.CENTER
-                llJobsFeed.addView(tvEmpty)
-            }
+            //empty state
+            tvEmptyState.visibility = if (jobs.isEmpty()) View.VISIBLE else View.GONE
         }
 
         //open the filter bottom sheet (inflate its view - activity findViewById cannot see sheet views)
@@ -146,9 +141,9 @@ class JobsFeedActivity : AppCompatActivity() {
             sheet.setContentView(view)
 
             //sync the sheet from the current filter state
-            val cbFull = view.findViewById<android.widget.CheckBox>(R.id.cbFilterFullTime)
-            val cbPart = view.findViewById<android.widget.CheckBox>(R.id.cbFilterPartTime)
-            val cbRemote = view.findViewById<android.widget.CheckBox>(R.id.cbFilterRemote)
+            val cbFull = view.findViewById<CheckBox>(R.id.cbFilterFullTime)
+            val cbPart = view.findViewById<CheckBox>(R.id.cbFilterPartTime)
+            val cbRemote = view.findViewById<CheckBox>(R.id.cbFilterRemote)
             cbFull.isChecked = "Full-time" in selectedTypes
             cbPart.isChecked = "Part-time" in selectedTypes
             cbRemote.isChecked = "Remote" in selectedTypes
@@ -182,7 +177,7 @@ class JobsFeedActivity : AppCompatActivity() {
             }
 
             //close
-            view.findViewById<android.widget.ImageButton>(R.id.btnCloseFilterSheet).setOnClickListener { sheet.dismiss() }
+            view.findViewById<ImageButton>(R.id.btnCloseFilterSheet).setOnClickListener { sheet.dismiss() }
             sheet.show()
         }
 

@@ -3,6 +3,7 @@ package com.example.joblistingapplication
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -24,7 +25,7 @@ class ResetPasswordActivity : AppCompatActivity() {
         val etEmail = findViewById<EditText>(R.id.etResetEmail)
         val btnSend = findViewById<Button>(R.id.btnSendResetLink)
         val btnCancel = findViewById<Button>(R.id.btnResetCancel)
-        val btnBack = findViewById<android.widget.ImageButton>(R.id.btnResetBack)
+        val btnBack = findViewById<ImageButton>(R.id.btnResetBack)
 
         //start authentication
         val auth = FirebaseAuth.getInstance()
@@ -38,7 +39,7 @@ class ResetPasswordActivity : AppCompatActivity() {
             val email = etEmail.text.toString().trim()
 
             if (email.isEmpty()) {
-                Toast.makeText(this, "Please enter your email", Toast.LENGTH_SHORT).show()
+                etEmail.error = "Please enter your email"
             } else {
                 auth.sendPasswordResetEmail(email)
                     .addOnSuccessListener {

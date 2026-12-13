@@ -6,6 +6,7 @@ import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -32,10 +33,14 @@ class CreateAccountActivity : AppCompatActivity() {
         val etConfirmPassword = findViewById<EditText>(R.id.etSignUpConfirmPassword)
         val btnSubmit = findViewById<Button>(R.id.btnCreateAccountSubmit)
         val tvGoToLogin = findViewById<TextView>(R.id.tvGoToLogin)
-        val btnTogglePassword = findViewById<android.widget.ImageButton>(R.id.btnSignUpTogglePassword)
-        val btnToggleConfirm = findViewById<android.widget.ImageButton>(R.id.btnSignUpToggleConfirmPassword)
-        //back arrow (stale button fixed)
-        val btnBack = findViewById<android.widget.ImageButton>(R.id.btnSignUpBack)
+        val btnTogglePassword = findViewById<ImageButton>(R.id.btnSignUpTogglePassword)
+        val btnToggleConfirm = findViewById<ImageButton>(R.id.btnSignUpToggleConfirmPassword)
+        //start authentication
+        val auth = FirebaseAuth.getInstance()
+        val conn = FirebaseFirestore.getInstance()
+
+        //back to login
+        val btnBack = findViewById<ImageButton>(R.id.btnSignUpBack)
         btnBack.setOnClickListener { finish() }
 
         //show or hide the passwords (eye icons)
@@ -58,10 +63,6 @@ class CreateAccountActivity : AppCompatActivity() {
             }
         }
 
-        //start authentication
-        val auth = FirebaseAuth.getInstance()
-        val conn = FirebaseFirestore.getInstance()
-
         //go to login page
         tvGoToLogin.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
@@ -76,10 +77,14 @@ class CreateAccountActivity : AppCompatActivity() {
             val confirmPassword = etConfirmPassword.text.toString()
 
             //check the inputs
-            if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+            if (name.isEmpty()) {
+                etFullName.error = "Please enter your full name"
+            } else if (email.isEmpty()) {
+                etEmail.error = "Please enter your email"
+            } else if (password.isEmpty()) {
+                etPassword.error = "Please enter your password"
             } else if (password != confirmPassword) {
-                Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show()
+                etConfirmPassword.error = "Passwords do not match"
             } else {
                 auth.createUserWithEmailAndPassword(email, password)
                     .addOnSuccessListener { result ->
