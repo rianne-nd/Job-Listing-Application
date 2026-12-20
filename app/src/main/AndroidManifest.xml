@@ -23,28 +23,28 @@
         </activity>
         <activity
             android:name=".CreateAccountActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".LoginActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".ResetPasswordActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".JobsFeedActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".JobDetailsActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".MyApplicationsActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".ProfileActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".EditProfileActivity"
-            android:exported="false" />
+            android:exported="true" />
     </application>
 
 </manifest>
