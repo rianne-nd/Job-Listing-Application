@@ -41,15 +41,21 @@
             android:paddingEnd="16dp"
             android:paddingBottom="24dp">
 
-            <ImageView
-                android:id="@+id/ivLoginLogo"
+            <androidx.cardview.widget.CardView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
-                android:background="@drawable/bg_brand_badge_lg"
-                android:contentDescription="HanapbuHire logo"
-                android:elevation="3dp"
-                android:scaleType="center"
-                app:srcCompat="@drawable/ic_briefcase_lg" />
+                app:cardCornerRadius="13dp">
+
+                <ImageView
+                    android:id="@+id/ivLoginLogo"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_brand_badge_lg"
+                    android:contentDescription="HanapbuHire logo"
+                    android:elevation="3dp"
+                    android:scaleType="centerInside"
+                    app:srcCompat="@drawable/logo" />
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:id="@+id/tvLoginAppName"
